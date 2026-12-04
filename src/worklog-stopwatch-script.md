@@ -19,7 +19,7 @@ The `sw` script helps you measure the hours you actually work.
 It also measures the hours you lost between them.
 But do you really want to know how many hours you wasted?
 
-![alt text](attachments/sw-img.png)
+![The top of the sw report: today's score, what's left, and the last 30 days](attachments/sw-report.png)
 
 Now the script counts time, not attention.
 However, no amount of attention makes up for time you never put in.
@@ -30,6 +30,8 @@ That's all.
 Once it's set up, it's just two clicks: one to start a task, one to stop or switch task.
 In pomodoro mode, a chime ends each 25-minute block, a 5-minute break starts on its own, and the task starts again when the break ends.
 Everything else is done for you.
+
+![alt text](attachments/sw-panel.png)
 
 If you're an employer and drooling over how you could track your employees' work logs, don't.
 The script is mostly useless for you unless you have an honest and transparent employee who cares about excellence.
@@ -48,9 +50,51 @@ Your settings sit at the top, and every session and break you log goes below the
 You see it three ways.
 
 - **The panel.** A button for each task, a button for each break, a counter of the time you've lost today, and a `📊` button that opens the report.
-- **`sw` in a terminal.** Today, this week, this month and this year, each against the one before and your best.
-- **`sw report`.** The full report, in your browser.
+- **`sw report`.** The full report, in your browser. The `📊` button opens it too.
+- **`sw` in a terminal.** The short version: today, this week, this month and this year, each against the one before and your best.
 
+The panel looks like this:
+
+![alt text](attachments/sw-panel.png)
+
+### The report
+
+`sw report` builds a page and opens it in your browser.
+Here is the top of it at 11:00 on a Thursday, with 14 months logged:
+
+![The top of the sw report: today's score, what's left, and the last 30 days](attachments/sw-report.png)
+
+It has six parts:
+
+- **Today.** The hours worked against the target, and a strip of today: work in blue, lost time in red. Beside it: what's left before midnight, how you stand against yesterday and your average day at this hour, when you started, and your streak. ▲ in green means you're ahead; ▼ in red means you're behind.
+- **Recent.** Days, weeks, months and years, each against the one before and your recent average, with a bar chart of the last 30 days, 12 weeks and 12 months.
+- **Bests.** Your best day, week, month and year, and your longest streak.
+- **Where lost time goes.** Late starts, gaps between sessions, stopping early, and days with nothing logged, this week and over the last 30 working days. It names the one that costs you most.
+- **Start times.** How often you start on time, how early or how late, and your usual start this week, last week and over the last 30 working days.
+- **Details**, folded until you click: each of the last 30 days, each month with its weeks, the hours and weekdays you work best, and each year's calendar and tags. Click a row marked `▸` to open its sessions or weeks.
+
+The columns:
+
+- **Target** is your daily target times the working days in the period.
+- **Worked** is the time you logged.
+- **Lost** is the time after your day starts that you didn't work, up to the target. "How sw counts" has the rules.
+- **% done** and **% lost** are shares of the target. On a finished day they add up to 100%. On today, the rest is time still ahead of you.
+- **Focus** is the share of your work done in runs of 25 minutes or more on one task.
+- **Best** rows are your records, so you know what to beat.
+
+Point at a column heading or a bar to see what it means.
+
+If a timer runs while the page is built, the top of the page says so, such as `▶ deep running since 09:15; counted up to 10:40`.
+Its time so far is in every figure.
+
+The page is light or dark as your system is.
+The button at the top switches it, and the page remembers your choice.
+The page doesn't update by itself: run `sw report` again for newer figures.
+
+### The terminal report
+
+If you'd rather stay in the terminal, type `sw`.
+You get the same figures in one table, without the charts.
 Here is `sw` at 11:00 on a Thursday, with 14 months logged:
 
 ```
@@ -84,32 +128,8 @@ Week      33h 42m to go: 11h 14m a working day for 3 days
 December  7h 13m ahead of November, 5h 54m ahead of your best month
 ```
 
-How to read it:
-
-- **Target** is your daily target times the working days in the period.
-- **Worked** is the time you logged.
-- **Lost** is the time after your day starts that you didn't work, up to the target. "How sw counts" has the rules.
-- **% done** and **% lost** are shares of the target. On a finished day they add up to 100%. On today, the rest is time still ahead of you.
-- **Focus** is the share of your work done in runs of 25 minutes or more on one task.
-- **Best** rows are your records, so you know what to beat.
-- **Under the table** is what to do next: what's left today and this week, how you stand against yesterday, last week and last month at this same point, and when you started today.
-
-`sw report` builds a page and opens it in your browser.
-It has six parts:
-
-- **Today.** The hours worked against the target, a mark for your average day, and a strip of today: work in blue, lost time in red. Beside it, the lines from under the table, with ▲ in green when you're ahead and ▼ in red when you're behind.
-- **Recent.** Days, weeks, months and years, each against the one before and your recent average, with a bar chart of the last 30 days, 12 weeks and 12 months.
-- **Bests.** Your best day, week, month and year, and your longest streak.
-- **Where lost time goes.** Late starts, gaps between sessions, stopping early, and days with nothing logged, this week and over the last 30 working days. It names the one that costs you most.
-- **Start times.** How often you start on time, how early or how late, and your usual start this week, last week and over the last 30 working days.
-- **Details**, folded until you click: each of the last 30 days, each month with its weeks, the hours and weekdays you work best, and each year's calendar and tags. Click a row marked `▸` to open its sessions or weeks.
-
-If a timer runs while the page is built, the top of the page says so, such as `▶ deep running since 09:15; counted up to 10:40`.
-Its time so far is in every figure.
-
-Point at a column heading or a bar to see what it means.
-The page is light or dark as your system is.
-The button at the top switches it, and the page remembers your choice.
+The columns mean what they mean in the report.
+Under the table is what to do next: what's left today and this week, how you stand against yesterday, last week and last month at this same point, and when you started today.
 
 ## Install
 
@@ -137,7 +157,7 @@ Then type `su -`, give the root password, run the same line without `sudo` in fr
 
 ### 2. Save the script
 
-Save the [script](#the-script) in your Documents folder or wherever you wish, as `sw.py`.
+Save the [script](#the-sw-script) in your Documents folder or wherever you wish, as `sw.py`.
 Then make it runnable:
 
 ```bash
@@ -339,19 +359,22 @@ To hide the counter, set `Counter: off` in your settings, then run `sw refresh`.
 
 ### Check your day
 
-```bash
-sw
-```
-
-It prints the table from "What you get".
+Click `📊` on the panel, or run:
 
 ```bash
 sw report
 ```
 
 It prints `report opened: ~/.cache/sw/report.html` and opens it in your browser.
-The `📊` button on the panel does the same.
 Run it again to see newer figures; the page doesn't update by itself.
+
+For the terminal report:
+
+```bash
+sw
+```
+
+It prints the table from "The terminal report".
 
 ### Fix a timer you forgot
 
@@ -767,7 +790,7 @@ The log and timer files are readable by you only.
 | `break is kept for breaks; pick another tag` | `break` is the breaks' tag. Name the task something else. |
 | Two timers seem to run at once | An old copy of `sw` is running in a terminal. Close it, and use the link. |
 
-## The script
+## The 'sw' script
 
 ````python3
 #!/usr/bin/python3 -S

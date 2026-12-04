@@ -119,6 +119,8 @@
 
 - [Work log: stopwatch script](./worklog-stopwatch-script.md)
 
+- [Habit tracker: script](./habit-tracker-script.md)
+
 # Outro
 
 - [Contribute](./contribute.md)

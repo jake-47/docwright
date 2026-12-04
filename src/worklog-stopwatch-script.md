@@ -790,7 +790,7 @@ The log and timer files are readable by you only.
 | `break is kept for breaks; pick another tag` | `break` is the breaks' tag. Name the task something else. |
 | Two timers seem to run at once | An old copy of `sw` is running in a terminal. Close it, and use the link. |
 
-## The 'sw' script
+## The sw script
 
 ````python3
 #!/usr/bin/python3 -S

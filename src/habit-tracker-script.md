@@ -1,7 +1,8 @@
-# Habit tracker: script
+# Habit tracker, v18
 
 This is for Debian and Devuan users with Firefox.
 The menu entry and the start at login are tested on XFCE.
+It also runs on macOS and Windows: see [On macOS or Windows](#on-macos-or-windows).
 
 ## Why
 
@@ -130,6 +131,33 @@ If you lose the address, this prints it again:
 python3 ~/Documents/habit-tracker.py --url
 ```
 
+### On macOS or Windows
+
+The script runs on both, with Python 3 from python.org.
+Save it in your Documents folder, as in step 2.
+
+On macOS, open Terminal and run:
+
+```bash
+python3 ~/Documents/habit-tracker.py --install
+```
+
+The first line it prints is `Added /Users/you/Library/LaunchAgents/com.habit-tracker.helper.plist`.
+That file starts the helper at every login.
+
+On Windows, open Command Prompt and run:
+
+```
+py %USERPROFILE%\Documents\habit-tracker.py --install
+```
+
+The first line it prints is `Added login entry HKCU\Software\Microsoft\Windows\CurrentVersion\Run\HabitTracker`.
+That entry starts the helper at every login, with no console window.
+
+On both, the next two lines are `Habits file:` and `Bookmark this address:`, as on Linux.
+There's no menu entry: the bookmark is the app.
+Everywhere this guide says `python3`, Windows uses `py`.
+
 ## Everyday workflow
 
 ### Open the page
@@ -150,13 +178,26 @@ Right-click a cell for more:
 - A note line, for something like `deadlift 140 kg`. Press Enter to save the note. Press Esc to close the box without saving.
 
 Click anywhere else and the note is kept, but nothing else changes.
-Skip is for a day you were ill or away.
-It counts neither for you nor against you.
-Skip lives in the right-click box, not on a plain click, so a stray click can never turn a miss into a skip.
 On a rest day the box says Rest day instead of Not done, and has no Skip.
 
 You can tick past days to fix mistakes.
 You can't tick days ahead.
+
+### Skip
+
+Skip is for a day you were ill, travelling or hit by an emergency.
+It needs a reason.
+Click Skip, type the reason, such as `flu`, and press Enter.
+The reason is saved as the day's note, so you can see why later.
+
+A skip keeps your streak alive.
+It doesn't help your score: the day still counts as due, so the week shows the miss.
+That way a skip can never make a week look better than it was.
+
+Only habits with set days have Skip.
+A habit with a number of times, such as 5 a week, already has its spare days built in.
+
+Skip lives in the right-click box, not on a plain click, so a stray click can never turn a miss into a skip.
 
 ### Undo
 
@@ -170,15 +211,21 @@ The undo history clears when `habits.md` changes outside the page, so an undo ca
 The big number at the top is the week's score, such as `31 of 42 done this week`.
 42 is everything due from Monday to Sunday.
 31 is what you've done so far.
+The pill beside it is the same as a share: `74%`.
 The score starts fresh every Monday, so a bad week never follows you into the next.
 
 The bar under it has two marks:
 
-- **last Thu: 28** is how far you'd got last week by this same weekday.
-- **best week: 38** is your best week ever.
+- **Best week: 92%**, above the bar, with a dot on top. It's your best full week, as a share of what was due.
+- **Last week by Thu: 28**, below the bar. It's how far you'd got last week by this same weekday.
 
-The badges beside the score say the same in words: `▲ 3 vs last Thu`, and `8 to beat best (38)`.
-When you pass it, the badge says `Best week yet`.
+The badges beside the score say the same in words:
+
+- `▲ 3 ahead of last week by Thu`, or `▼ 2 behind last week by Thu`.
+- `8 more to beat your best week (92%)`. When you pass it, the badge says `Beating your best week (92%)`.
+
+Underlined words have more to say.
+Point at them to read it.
 
 ### Today
 
@@ -188,7 +235,7 @@ The strip under the bar is today:
 Today 2/5  ■■□□□  Next up: Gym · Gym bag packed the night before. · 2 more left
 ```
 
-The squares are today's habits: green for done, grey for not yet.
+The squares are today's habits: green for done, grey for not yet, pale for skipped.
 **Next up** names the next habit in your order, with its cue.
 The green button, such as `Mark Gym done`, ticks it.
 
@@ -197,7 +244,8 @@ Do the habit and click it.
 That's the rule "never miss twice".
 
 When everything's done, the strip says `All 5 done today.`
-If every habit due today was done, with no skips, it adds `Perfect day`.
+If every habit due today was done, it adds `Perfect day`.
+If you skipped any, it says `4 of 5 done today. · 1 skipped` instead.
 
 ### The grid
 
@@ -215,6 +263,7 @@ A line splits the weeks, and today's column is shaded.
 - A thin empty outline is a day still ahead.
 - An empty box with a grey edge, before today, is a day before the habit began. You can still tick it.
 
+The legend under the grid repeats these.
 A small amber dot in a cell's corner means it has a note.
 Point at any cell to see its date, its state and its note.
 
@@ -224,20 +273,21 @@ A bold date with a green dot under it is a perfect day.
 An underlined date has a note for the whole day.
 Click a date to write one.
 
-On a narrow screen the grid scrolls sideways and the habit names stay put.
+On a screen 1366 pixels wide or more, all five weeks fit.
+On a narrower one the grid scrolls sideways, and the habit names and section names stay put.
 It opens scrolled to the right, so today is in view.
 
-### Streak, Best and Total
+### Streak, Best and Total / Goal
 
 Three columns sit at the right of each habit.
 Point at a column's heading to see what it means.
 
 - **Streak** is how many days in a row you did the habit. One missed day doesn't end it. Two in a row do.
 - **Best** is your longest streak.
-- **Total** is how many times you've ever done the habit, and your next milestone: `61 / 66`. The week you pass a milestone, it turns into a green badge: `66 ✓`.
+- **Total / Goal** is how many times you've ever done the habit, and your next milestone: `61 / 66`. The week you pass a milestone, it turns into a green badge: `66 ✓`.
 
-A habit with a number of times, such as 5 a week, counts weeks in its Streak and Best: `6 wk`.
-Its row also says how far you are this week: `2 of 5 this week`.
+A habit with a number of times counts weeks or months in its Streak and Best: `6 wk` for 5 a week, `3 mo` for 12 a month.
+Its row also says how far you are this week or month: `2 of 5 this week`.
 
 ### What to fix
 
@@ -256,9 +306,9 @@ The lines need about two weeks of ticks.
 Below that are folds.
 Click one to open it.
 
-- **Compared**: this week, month and year against last and your best, with your perfect days. Under it, one line says how you stand against last month at this point.
+- **Compared**: this week, month and year against last and your best, with your perfect days. Under it, one line says how you stand against last month at this point, such as `▲ 3 ahead of November at this point.`
 - **Each week**: a bar for each of the last 12 weeks.
-- **Each habit**: each habit's last 30 days against the 30 before, its streak and its total.
+- **Each habit**: each habit's last 30 days against the 30 before, such as `▲ 12 pts`, its streak and its total.
 - **Retired habits**: habits you've stopped, with a Restore button.
 
 ### Months and years
@@ -280,7 +330,8 @@ If it turns red, read it:
 
 - `Can't reach the helper. Last change unsaved.` The helper isn't running. Start it from the menu. The page saves your change when you come back to it.
 - `File changed on disk. Unsaved changes discarded.` You edited `habits.md` elsewhere while a change waited to be saved. The file wins. Redo the change.
-- `Newer v17 running. Reload.` You updated the script. Reload the page.
+- `File changed on disk. Undo cancelled.` The same, for an undo.
+- `Newer v19 running. Reload.` You updated the script. Reload the page.
 
 If you try to close the tab with a change not yet saved, Firefox asks if you want to leave.
 
@@ -338,24 +389,27 @@ You can only delete an empty section.
 **Due and done.**
 A habit is due on its days.
 A rest day isn't due.
-A skip isn't due.
 A day before a habit began isn't due.
+A skip is due: it counts as not done.
 The week's score is everything due this week, and what you've done of it so far.
 
 **Last week, by this day.**
-The `last Thu` mark counts last week from Monday up to the same weekday.
+The `Last week by Thu` mark counts last week from Monday up to the same weekday.
 So on a Thursday you compare four days with four days.
 
 **Your best week.**
-Your best week is the most you've ever done in one week.
-If you retire habits, your best week may be out of reach, because less is due now.
-Then the mark shows your best share instead, such as `best share: 92%`, and how many you need to beat it.
+Your best week is the full week with the highest share done.
+Share, not count, so adding or retiring habits never puts it out of reach.
+Your first week is left out if you started mid-week.
+If two weeks tie, the one with more done wins.
+Because a skip counts as due, skipping can't win you a best week.
+Your best month in Compared works the same way.
 
 **Never miss twice.**
 A streak counts the days you did a habit.
 One miss is stepped over.
 Two misses in a row end the streak.
-Rest days and skips don't count either way.
+Rest days and skips are stepped over too: they neither add to a streak nor end it.
 Today doesn't count against you until it's over.
 
 **A number of times.**
@@ -364,12 +418,14 @@ A week either hits the number or it doesn't.
 This week only counts once it hits the number, or once it's over.
 The number shrinks to fit the days the habit could be done.
 In a habit's first week, 4 a week started on a Wednesday needs 3.
-A skipped day shrinks it too.
+It never asks for more ticks than the month has days.
 Extra ticks over the number count in its Total, but not in the week's score.
 
 **A perfect day.**
-Every habit with set days that was due that day was done, with no skips.
+Every habit with set days that had begun by that day and was due that day was done.
+A skip breaks a perfect day.
 Habits with a number of times are left out, because resting one can be right.
+A day when only one habit had begun can be perfect: if it was done, everything due was done.
 
 **Retire and restore.**
 A retired habit stops counting from the day after you retire it.
@@ -381,6 +437,7 @@ To fill in days you did before you started tracking, tick them.
 The earliest day you tick becomes the habit's first day.
 The days between it and the old first day become normal days: not done, or a rest day if the habit rests that day.
 Tick the ones you did.
+Marking a day before the habit began as a rest day doesn't move its first day.
 To go back further than five weeks, pick a month in the dropdown.
 
 **Every past day is written out.**
@@ -427,6 +484,7 @@ read  .x.x. .x
 
 - 02 gym: deadlift 140 kg
 - 03: power cut, worked from 07:00
+- 05 wake: flu
 ````
 
 The top half lists your habits.
@@ -455,6 +513,7 @@ To find the 23rd, go to the group that starts at 21 and count three in.
 Notes sit under the month.
 `- 02 gym: deadlift 140 kg` is a note on `gym` for the 2nd.
 `- 03: power cut` is a note for the whole day.
+`- 05 wake: flu` is the reason for the skip on the 5th.
 
 Ten habits for ten years come to about 100 KB.
 
@@ -496,6 +555,7 @@ python3 ~/Documents/habit-tracker.py --file ~/Notes/habits.md
 The helper switches to that file, and remembers it.
 It prints `Restarting the helper to switch from /home/you/Documents/habits.md to /home/you/Notes/habits.md.`
 If the file doesn't exist, it creates it with the three sample habits.
+Its daily backups get their own names, so two files never overwrite each other's copies.
 
 ```bash
 python3 ~/Documents/habit-tracker.py --port 47816
@@ -514,15 +574,20 @@ Then click Habit tracker in the menu, or run:
 python3 ~/Documents/habit-tracker.py
 ```
 
-It prints `Replacing the running helper (v15) with v16.` and restarts the helper.
+It prints `Replacing the running helper (v18) with v19.` and restarts the helper.
 Reload the page.
 
 ### Coming from an older version
 
-- **Versions 9 to 15**: just update. The file format is the same.
+- **Versions 9 to 18**: just update. The file format is the same.
 - **Version 8**: update, then delete `habit-tracker.html`. Later versions don't use it.
 - **Versions 5 to 7**: update. Habit lines with backticks and `·` are read, and rewritten in the new form on the next save.
 - **Version 4 or earlier**: these kept a folder, with one file per month. Copy the history over by hand, as below.
+
+Coming from 16 or earlier, two numbers change on your page, though your file doesn't:
+
+- Skips now count as due, so a week with skips scores lower than before.
+- Your best week is now the best share, so the mark may point at a different week.
 
 To bring over a version 4 folder:
 
@@ -545,6 +610,10 @@ The page fills any past day you leave out as not done.
 - `~/.local/share/habit-tracker/backups/`: the daily copies.
 - `~/.local/state/habit-tracker/helper.log`: what the helper printed. Read it if the helper won't start.
 
+On macOS the start at login is `~/Library/LaunchAgents/com.habit-tracker.helper.plist`, and there's no menu entry.
+On Windows it's the `HabitTracker` value under `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`.
+The other files sit at the same paths under your home folder.
+
 ### Remove it
 
 ```bash
@@ -560,25 +629,29 @@ Stopped the helper.
 Your habits file, the key and the backups are left alone. The key and settings are in /home/you/.config/habit-tracker.
 ```
 
+On macOS and Windows it removes the login file or entry instead, and says so.
+
 ## Commands
 
 | Command | What it does |
 | --- | --- |
 | `python3 habit-tracker.py` | Starts the helper if it isn't running, and opens the page. |
-| `python3 habit-tracker.py --install` | Starts the helper at every login, adds the menu entry, and opens the page. |
+| `python3 habit-tracker.py --install` | Starts the helper at every login, adds the menu entry on Linux, and opens the page. |
 | `python3 habit-tracker.py --url` | Prints the address to bookmark. |
 | `python3 habit-tracker.py --status` | Says if the helper runs, on which file, and if it starts at login. |
 | `python3 habit-tracker.py --stop` | Stops the helper. Prints `Stopped.` or `It wasn't running.` |
 | `python3 habit-tracker.py --serve` | Runs the helper in this terminal until Ctrl+C. Login uses this. |
 | `python3 habit-tracker.py --uninstall` | Undoes `--install` and stops the helper. Your file stays. |
-| `python3 habit-tracker.py --version` | Prints the version, such as `habit-tracker v16`. |
+| `python3 habit-tracker.py --version` | Prints the version, such as `habit-tracker v19`. |
 | `--file PATH` | Uses another habits file. It's remembered. |
 | `--port N` | Uses another port, from 1024 to 65535. It's remembered. |
+
+On Windows, type `py` where the table says `python3`.
 
 `--status` prints:
 
 ```
-Running: v16, port 47815, file /home/you/Documents/habits.md
+Running: v19, port 47815, file /home/you/Documents/habits.md
 Address: http://127.0.0.1:47815/#k=_7ca2gkV_eU9jJBjkwu-xwhBAkDUjmm9
 Starts at login: yes
 ```
@@ -598,6 +671,7 @@ Reading or writing the file needs the key, so other websites can't either.
 It refuses requests that name another host, which blocks a trick called DNS rebinding.
 The page runs only its own script.
 Every save goes to a temporary file first and then replaces the old one in one step, so a crash can't leave half a file.
+If another program holds the file for a moment, such as a sync tool, the save tries again before it gives up.
 
 ## Fix a problem
 
@@ -612,8 +686,9 @@ Every save goes to a temporary file first and then replaces the old one in one s
 | A red notice naming a line in `habits.md` | Fix that line in a text editor and save. Switch back to the page. Until then, the page won't change the file. |
 | An amber notice: `"…" isn't a schedule the page knows` | Fix the schedule on that line, or pick one in Edit. Until then, the habit counts as every day. |
 | An amber notice: `The log has rows for …, which isn't in the habit list` | A habit line was deleted by hand but its log rows weren't. Add the habit back, or delete its rows. |
-| `Newer v17 running. Reload.` | Reload the page. The tab is older than the helper. |
+| `Newer v19 running. Reload.` | Reload the page. The tab is older than the helper. |
 | The status label is red | Read it. "Watch the status" says what each one means. |
+| Skip won't save | Skip needs a reason. Type one in the note line and press Enter. |
 | The page didn't open in Firefox | Copy the address it printed into Firefox, or make Firefox your default browser. |
 | Habit tracker isn't in the menu | Run `--install` again. On some desktops the menu updates only after you log out and back in. |
 
@@ -621,17 +696,17 @@ Every save goes to a temporary file first and then replaces the old one in one s
 
 ````python
 #!/usr/bin/env python3
-"""habit-tracker, v16
+"""habit-tracker, v19
 
 A habit tracker that keeps everything in one markdown file, habits.md.
-Firefox can't write to a file on your disk, so this small program serves
-the tracker page to Firefox and saves habits.md when you tick a box.
+Browsers can't write to a file on your disk, so this small program serves
+the tracker page locally and saves habits.md when you tick a box.
 The page is inside this file, at the end. All the tracker's logic lives
 in the page. The program sleeps until the page asks for something, so it
 uses no CPU while you aren't using the page.
 
     python3 habit-tracker.py              start it if needed, then open the page
-    python3 habit-tracker.py --install    start it at every login, add a menu entry
+    python3 habit-tracker.py --install    start it at every login (Linux, macOS, Windows)
     python3 habit-tracker.py --uninstall  undo --install and stop it
     python3 habit-tracker.py --url        print the address to bookmark
     python3 habit-tracker.py --status     say whether it runs, and on which file
@@ -639,6 +714,7 @@ uses no CPU while you aren't using the page.
     python3 habit-tracker.py --serve      run it in this terminal (login uses this)
     --file PATH   your habits file (default ~/Documents/habits.md; remembered)
     --port N      the port (default 47815; remembered)
+    (On Windows, use `py habit-tracker.py` if `python3` isn't on PATH.)
 
 Python's standard library only. It listens on 127.0.0.1 only, and reading or
 writing the file needs the key in the address, so other machines and other
@@ -654,16 +730,23 @@ import json
 import os
 import re
 import sys
+import time
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
 VERSION = __doc__.splitlines()[0].rsplit("v", 1)[1].strip()
+IS_WIN = sys.platform == "win32"
+IS_MAC = sys.platform == "darwin"
+PY_CMD = "py" if IS_WIN else "python3"
 CONFIG_HOME = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config"))
 CONF_DIR = CONFIG_HOME / "habit-tracker"
 STATE_DIR = Path(os.environ.get("XDG_STATE_HOME", Path.home() / ".local" / "state")) / "habit-tracker"
 DATA_DIR = Path(os.environ.get("XDG_DATA_HOME", Path.home() / ".local" / "share"))
 AUTOSTART = CONFIG_HOME / "autostart" / "habit-tracker.desktop"
 MENU = DATA_DIR / "applications" / "habit-tracker.desktop"
+LAUNCH_AGENT = Path.home() / "Library" / "LaunchAgents" / "com.habit-tracker.helper.plist"
+WIN_RUN_KEY = r"Software\Microsoft\Windows\CurrentVersion\Run"
+WIN_RUN_NAME = "HabitTracker"
 DEFAULT_FILE = Path.home() / "Documents" / "habits.md"
 DEFAULT_PORT = 47815
 MAX_BODY = 8 * 1024 * 1024
@@ -699,20 +782,20 @@ def token():
 
 def load_conf():
     try:
-        return json.loads((CONF_DIR / "config.json").read_text())
+        return json.loads((CONF_DIR / "config.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return {}
 
 
 def save_conf(conf):
     CONF_DIR.mkdir(parents=True, exist_ok=True, mode=0o700)
-    (CONF_DIR / "config.json").write_text(json.dumps(conf, indent=2) + "\n")
+    (CONF_DIR / "config.json").write_text(json.dumps(conf, indent=2) + "\n", encoding="utf-8")
 
 
 def get_key():
     path = CONF_DIR / "key"
     try:
-        key = path.read_text().strip()
+        key = path.read_text(encoding="utf-8").strip()
         if len(key) >= 32:
             return key
     except OSError:
@@ -720,7 +803,7 @@ def get_key():
     CONF_DIR.mkdir(parents=True, exist_ok=True, mode=0o700)
     key = token()
     fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
-    with os.fdopen(fd, "w") as f:
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
         f.write(key + "\n")
     return key
 
@@ -745,7 +828,14 @@ def write_atomic(path, text):
             f.write(text)
             f.flush()
             os.fsync(f.fileno())
-        os.replace(tmp, target)
+        for attempt in range(5):
+            try:
+                os.replace(tmp, target)
+                break
+            except PermissionError:
+                if attempt == 4:
+                    raise
+                time.sleep(0.05)
     except BaseException:
         try:
             tmp.unlink()
@@ -817,7 +907,9 @@ class Handler(BaseHTTPRequestHandler):
         route = self.path.split("?", 1)[0]
         if route in ("/", "/index.html"):
             nonce = token()
-            html = PAGE.replace("<script>", f'<script nonce="{nonce}">', 1).replace("__VERSION__", VERSION)
+            html = (PAGE.replace("<script>", f'<script nonce="{nonce}">', 1)
+            .replace("__VERSION__", VERSION)
+            .replace("__PY_CMD__", PY_CMD))
             csp = (f"default-src 'none'; script-src 'nonce-{nonce}'; style-src 'unsafe-inline'; "
                    "connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
             return self.send(200, html.encode(), "text/html; charset=utf-8", {"Content-Security-Policy": csp})
@@ -866,6 +958,12 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def serve(path, port):
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            try:
+                stream.reconfigure(encoding="utf-8", errors="replace")
+            except OSError:
+                pass
     if not path.exists():
         write_atomic(path, STARTER)
         print(f"Created {path} with three sample habits.")
@@ -906,7 +1004,6 @@ def running_info(port):
 
 def stop(port):
     import http.client
-    import time
     import urllib.request
     req = urllib.request.Request(f"http://127.0.0.1:{port}/api/quit", method="POST", headers={"X-Key": get_key()})
     try:
@@ -920,9 +1017,17 @@ def stop(port):
     return False
 
 
+def helper_python():
+    """Use pythonw.exe on Windows so the background helper never flashes a console window."""
+    if IS_WIN:
+        pyw = Path(sys.executable).with_name("pythonw.exe")
+        if pyw.exists():
+            return str(pyw)
+    return sys.executable
+
+
 def ensure_running(path, port):
     import subprocess
-    import time
     info = running_info(port) or {}
     v = info.get("version")
     if v == VERSION and info.get("file") == str(path):
@@ -936,9 +1041,15 @@ def ensure_running(path, port):
         print(f"Replacing the running helper (v{v}) with v{VERSION}.")
         stop(port)
     STATE_DIR.mkdir(parents=True, exist_ok=True)
-    with open(STATE_DIR / "helper.log", "a") as log:
-        subprocess.Popen([sys.executable, "-S", str(Path(__file__).resolve()), "--serve", "--file", str(path), "--port", str(port)],
-                         stdin=subprocess.DEVNULL, stdout=log, stderr=log, start_new_session=True)
+    cmd = [helper_python(), "-X", "utf8", "-S", str(Path(__file__).resolve()),
+           "--serve", "--file", str(path), "--port", str(port)]
+    kw = {"stdin": subprocess.DEVNULL}
+    if IS_WIN:
+        kw["creationflags"] = subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP
+    else:
+        kw["start_new_session"] = True
+    with open(STATE_DIR / "helper.log", "a", encoding="utf-8") as log:
+        subprocess.Popen(cmd, stdout=log, stderr=log, **kw)
     for _ in range(50):
         if (running_info(port) or {}).get("version") == VERSION:
             return
@@ -953,26 +1064,78 @@ def desktop_exec(*args):
         for c in '\\"`$':
             a = a.replace(c, "\\" + c)
         return f'"{a}"'
-    return " ".join(q(a) for a in (sys.executable, "-S", Path(__file__).resolve()) + args)
+    return " ".join(q(a) for a in (sys.executable, "-X", "utf8", "-S", Path(__file__).resolve()) + args)
+
+
+def is_installed():
+    if IS_WIN:
+        import winreg
+        try:
+            with winreg.OpenKey(winreg.HKEY_CURRENT_USER, WIN_RUN_KEY, 0, winreg.KEY_READ) as k:
+                winreg.QueryValueEx(k, WIN_RUN_NAME)
+                return True
+        except OSError:
+            return False
+    if IS_MAC:
+        return LAUNCH_AGENT.exists()
+    return AUTOSTART.exists()
 
 
 def install():
+    if IS_WIN:
+        import winreg
+        cmd = f'"{helper_python()}" -X utf8 -S "{Path(__file__).resolve()}" --serve'
+        with winreg.CreateKey(winreg.HKEY_CURRENT_USER, WIN_RUN_KEY) as k:
+            winreg.SetValueEx(k, WIN_RUN_NAME, 0, winreg.REG_SZ, cmd)
+        print(f"Added login entry HKCU\\{WIN_RUN_KEY}\\{WIN_RUN_NAME}")
+        return
+    if IS_MAC:
+        import plistlib
+        LAUNCH_AGENT.parent.mkdir(parents=True, exist_ok=True)
+        STATE_DIR.mkdir(parents=True, exist_ok=True)
+        plist = {
+            "Label": "com.habit-tracker.helper",
+            "ProgramArguments": [sys.executable, "-X", "utf8", "-S", str(Path(__file__).resolve()), "--serve"],
+            "RunAtLoad": True,
+            "StandardOutPath": str(STATE_DIR / "helper.log"),
+            "StandardErrorPath": str(STATE_DIR / "helper.log"),
+        }
+        LAUNCH_AGENT.write_bytes(plistlib.dumps(plist))
+        print(f"Added {LAUNCH_AGENT}")
+        return
     AUTOSTART.parent.mkdir(parents=True, exist_ok=True)
     MENU.parent.mkdir(parents=True, exist_ok=True)
     AUTOSTART.write_text("[Desktop Entry]\nType=Application\nName=Habit tracker helper\n"
                          f"Exec={desktop_exec('--serve')}\nNoDisplay=true\nTerminal=false\n"
-                         "X-GNOME-Autostart-enabled=true\n")
+                         "X-GNOME-Autostart-enabled=true\n", encoding="utf-8")
     MENU.write_text("[Desktop Entry]\nType=Application\nName=Habit tracker\nComment=Tick your habits\n"
-                    f"Exec={desktop_exec()}\nIcon=x-office-calendar\nTerminal=false\nCategories=Utility;\n")
+                    f"Exec={desktop_exec()}\nIcon=x-office-calendar\nTerminal=false\nCategories=Utility;\n",
+                    encoding="utf-8")
     print(f"Added {AUTOSTART}")
     print(f"Added {MENU}")
 
 
 def uninstall(port):
-    for p in (AUTOSTART, MENU):
-        if p.exists():
-            p.unlink()
-            print(f"Removed {p}")
+    if IS_WIN:
+        import winreg
+        try:
+            with winreg.OpenKey(winreg.HKEY_CURRENT_USER, WIN_RUN_KEY, 0, winreg.KEY_SET_VALUE) as k:
+                winreg.DeleteValue(k, WIN_RUN_NAME)
+            print(f"Removed login entry HKCU\\{WIN_RUN_KEY}\\{WIN_RUN_NAME}")
+        except OSError:
+            pass
+    elif IS_MAC:
+        if LAUNCH_AGENT.exists():
+            import subprocess
+            subprocess.run(["launchctl", "unload", str(LAUNCH_AGENT)],
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            LAUNCH_AGENT.unlink()
+            print(f"Removed {LAUNCH_AGENT}")
+    else:
+        for p in (AUTOSTART, MENU):
+            if p.exists():
+                p.unlink()
+                print(f"Removed {p}")
     if running_info(port):
         stop(port)
         print("Stopped the helper.")
@@ -982,13 +1145,13 @@ def uninstall(port):
 def status(port):
     info = running_info(port)
     if not info:
-        print(f"Not running on port {port}. Start it with: python3 {Path(__file__).name}")
+        print(f"Not running on port {port}. Start it with: {PY_CMD} {Path(__file__).name}")
     elif info.get("version") == "other":
         print(f"Something else is using port {port}.")
     else:
         print(f"Running: v{info['version']}, port {port}, file {info.get('file')}")
         print(f"Address: {url(port)}")
-    print(f"Starts at login: {'yes' if AUTOSTART.exists() else 'no'}")
+    print(f"Starts at login: {'yes' if is_installed() else 'no'}")
 
 
 def main():
@@ -1049,7 +1212,6 @@ PAGE = r"""<!DOCTYPE html>
   --surface:#faf9f5;
   --text:#1a1a18;
   --muted:#66655e;
-  --subtle:#8a8980;
   --line:#e6e4dc;
   --rule:#cbc8bc;
   --empty:#d9d7cd;
@@ -1076,7 +1238,6 @@ PAGE = r"""<!DOCTYPE html>
   --surface:#20201d;
   --text:#eeeeea;
   --muted:#98978f;
-  --subtle:#787770;
   --line:#2b2b27;
   --rule:#44443e;
   --empty:#31342e;
@@ -1099,7 +1260,7 @@ PAGE = r"""<!DOCTYPE html>
 }
 *{box-sizing:border-box}
 html{background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
-body{margin:0;font:14.5px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;font-variant-numeric:tabular-nums}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;font-variant-numeric:tabular-nums}
 button,input,select,textarea{font:inherit;color:var(--text)}
 button{background:var(--btn);border:1px solid var(--line);border-radius:7px;padding:5px 12px;cursor:pointer;transition:background .12s,border-color .12s}
 button:hover{background:var(--btn-hover);border-color:var(--rule)}
@@ -1110,18 +1271,19 @@ button.amber-btn{background:var(--surface);border-color:color-mix(in srgb,var(--
 button.amber-btn:hover{background:var(--amber-soft);border-color:var(--amber)}
 button.danger{color:var(--down);background:var(--down-soft);border-color:color-mix(in srgb,var(--down) 30%,transparent)}
 button.danger:hover{border-color:var(--down)}
-button.link{background:none;border:none;padding:2px 4px;border-radius:5px;color:var(--muted);font-size:12.5px}
+button.link{background:none;border:none;padding:2px 4px;border-radius:5px;color:var(--muted);font-size:13px}
 button.link:hover{color:var(--text);background:var(--btn)}
 button.name{background:none;border:none;padding:0;font-weight:600;text-align:left;color:var(--text);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
 button.name:hover{color:var(--done)}
 input,select,textarea{background:var(--card);border:1px solid var(--line);border-radius:7px;padding:6px 10px}
 select{padding:5px 10px;cursor:pointer;background:var(--card)}
-.wrap{max-width:1260px;margin:0 auto;padding:26px 24px 72px}
+.tip{text-decoration:underline dotted var(--muted);text-underline-offset:3px;cursor:help}
+.wrap{max-width:1360px;margin:0 auto;padding:26px 24px 72px}
 
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
 .date-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .date-title{font-size:15px;font-weight:600;letter-spacing:-.01em}
-.status-pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);padding:2px 9px;border-radius:6px;background:var(--card);border:1px solid var(--line)}
+.status-pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);padding:2px 9px;border-radius:6px;background:var(--card);border:1px solid var(--line)}
 .status-pill .dot{width:6px;height:6px;border-radius:50%;background:var(--done)}
 .status-pill.warn{color:var(--down);border-color:color-mix(in srgb,var(--down) 40%,transparent)}
 .status-pill.warn .dot{background:var(--down)}
@@ -1132,21 +1294,23 @@ select{padding:5px 10px;cursor:pointer;background:var(--card)}
 .hero-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
 .score-group{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .score{font-size:34px;font-weight:700;letter-spacing:-.03em;line-height:1}
-.score-sub{font-size:14.5px;color:var(--muted)}
+.score-sub{font-size:15px;color:var(--muted)}
 .pct-pill{font-size:13px;font-weight:600;padding:2px 8px;border-radius:6px;background:var(--done-soft);color:var(--done)}
 .deltas{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.badge{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:500;padding:2px 9px;border-radius:6px;background:var(--surface);border:1px solid var(--line);color:var(--muted)}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:500;padding:3px 10px;border-radius:6px;background:var(--surface);border:1px solid var(--line);color:var(--muted)}
 .badge.up{background:var(--done-soft);border-color:color-mix(in srgb,var(--done) 26%,transparent);color:var(--done)}
 .badge.down{background:var(--down-soft);border-color:color-mix(in srgb,var(--down) 26%,transparent);color:var(--down)}
 
-.track-wrap{padding:22px 0 24px}
+.track-wrap{padding:36px 0 34px}
 .track{position:relative;height:10px;background:var(--track);border-radius:5px}
 .track .fill{height:10px;background:var(--done);border-radius:5px;transition:width .22s ease-out}
-.mark{position:absolute;top:-5px;bottom:-5px;width:2px;border-radius:1px;background:var(--subtle)}
-.mark.best{background:var(--text)}
-.mark span{position:absolute;font-size:11.5px;white-space:nowrap;color:var(--muted);line-height:1}
-.mark.last span{top:23px}
-.mark.best span{bottom:23px;color:var(--text);font-weight:500}
+.mark{position:absolute;width:2px;margin-left:-1px}
+.mark.best{bottom:100%;height:11px;background:var(--text);border-radius:1px 1px 0 0}
+.mark.best::after{content:"";position:absolute;top:-3px;left:-2px;width:6px;height:6px;border-radius:50%;background:var(--text)}
+.mark.last{top:100%;height:11px;background:var(--muted);border-radius:0 0 1px 1px}
+.mark span{position:absolute;font-size:13px;white-space:nowrap;color:var(--muted);line-height:1.2}
+.mark.best span{bottom:17px;color:var(--text);font-weight:600}
+.mark.last span{top:15px;color:var(--muted)}
 .mark.anchor-mid span{left:50%;transform:translateX(-50%)}
 .mark.anchor-left span{left:0;transform:none}
 .mark.anchor-right span{right:0;left:auto;transform:none}
@@ -1157,8 +1321,9 @@ select{padding:5px 10px;cursor:pointer;background:var(--card)}
 .today-dots{display:inline-flex;gap:4px;align-items:center}
 .today-dots i{width:8px;height:8px;border-radius:2px;background:var(--empty);border:1px solid var(--empty-edge);display:inline-block}
 .today-dots i.on{background:var(--done);border-color:var(--done)}
+.today-dots i.skip{background:var(--surface);border-color:var(--muted)}
 .today-dots i.risk{background:var(--amber);border-color:var(--amber)}
-.next-cue{font-size:13.5px;color:var(--muted);min-width:0}
+.next-cue{font-size:14px;color:var(--muted);min-width:0}
 .next-cue b{color:var(--text);font-weight:600}
 .today-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .today-actions button{font-size:13px;padding:5px 12px}
@@ -1168,29 +1333,29 @@ select{padding:5px 10px;cursor:pointer;background:var(--card)}
 table.grid{border-collapse:collapse;table-layout:fixed}
 table.grid col.d{width:24px}
 table.grid col.d.wk{width:32px}
-table.grid th{font-weight:500;font-size:11px;color:var(--subtle);height:19px;padding:0;text-align:center;white-space:nowrap;user-select:none}
+table.grid th{font-weight:500;font-size:12px;color:var(--muted);height:21px;padding:0;text-align:center;white-space:nowrap;user-select:none}
 table.grid th.mo{text-align:left;overflow:visible;font-weight:600;color:var(--muted);letter-spacing:.02em;padding-left:2px}
-table.grid td{height:44px;padding:0;text-align:center;border-bottom:1px solid var(--line);position:relative}
+table.grid td{height:46px;padding:0;text-align:center;border-bottom:1px solid var(--line);position:relative}
 table.grid tbody tr:last-child td{border-bottom:none}
 table.grid .wk{border-left:1px solid var(--line);padding-left:8px}
 table.grid th.wk.mo{padding-left:10px}
 table.grid .now{background:var(--today-col)}
 table.grid th.now{color:var(--text);font-weight:700}
 table.grid th.dn.now{color:var(--text)}
-table.grid td.hab{text-align:left;padding:4px 14px 4px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+table.grid td.hab{text-align:left;padding:5px 14px 5px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 table.grid .num{text-align:right;padding-right:8px;font-size:13px;white-space:nowrap}
-table.grid th.num{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--subtle);padding-bottom:2px}
+table.grid th.num{font-size:13px;font-weight:600;color:var(--muted);padding-bottom:4px}
 table.grid tr.hrow:hover td{background:var(--hover-row)}
 table.grid td.hab,table.grid th.first{position:sticky;left:0;z-index:2;background:var(--card)}
 table.grid tr.hrow:hover td.hab{background:var(--card);box-shadow:inset 0 0 0 999px var(--hover-row)}
 table.grid td.c{cursor:pointer}
 table.grid td.note::after{content:"";position:absolute;right:2px;top:6px;width:5px;height:5px;border-radius:50%;background:var(--amber)}
-table.grid tr.sec td{height:auto;padding:20px 0 7px;border-bottom:1px solid var(--rule);text-align:left;background:var(--card)}
+table.grid tr.sec td{height:auto;padding:20px 0 8px;border-bottom:1px solid var(--rule);text-align:left;background:var(--card)}
 table.grid tr.sec:first-of-type td{padding-top:10px}
-.sec-bar{display:flex;align-items:baseline;gap:10px}
-.sec-title{background:none;border:none;padding:0;font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);cursor:pointer}
+.sec-bar{display:flex;align-items:baseline;gap:10px;position:sticky;left:0;width:max-content}
+.sec-title{background:none;border:none;padding:0;font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);cursor:pointer}
 .sec-title:hover{color:var(--text)}
-.sec-meta{font-size:12px;color:var(--subtle)}
+.sec-meta{font-size:13px;color:var(--muted)}
 
 /* Past unticked tiles use a filled box and 1.5px border so misses read at a glance in both themes. */
 .tile{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:4px;background:var(--empty);border:1.5px solid var(--empty-edge);vertical-align:middle;position:relative;transition:background .1s,border-color .1s}
@@ -1205,13 +1370,13 @@ table.grid td.c:hover .tile:not(.x){background:var(--empty-hover);border-color:v
 .tile.risk{background:var(--amber-soft);border:2px solid var(--amber)}
 .rest{display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--rule);vertical-align:middle}
 .rest.faint{background:var(--line)}
-.sub{font-size:11.5px;color:var(--subtle);overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.sub{font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;margin-top:1px}
 .sub.risk-txt{color:var(--amber);font-weight:500}
-.num-pill{display:inline-block;font-size:12px;font-weight:600;padding:1px 6px;border-radius:5px}
-.num-pill.hit{background:var(--done-soft);color:var(--done)}
-.num-pill.risk{background:var(--amber-soft);color:var(--amber)}
+.num-pill{display:inline-block;font-size:13px;font-weight:600;padding:1px 6px;border-radius:5px}
+.num-pill.hit{background:var(--done-soft);color:var(--done);cursor:help;text-decoration:underline dotted;text-underline-offset:2px}
+.num-pill.risk{background:var(--amber-soft);color:var(--amber);cursor:help;text-decoration:underline dotted;text-underline-offset:2px}
 
-.dn{font-size:11.5px;color:var(--muted);line-height:1.2}
+.dn{font-size:12px;color:var(--muted);line-height:1.2}
 th.dn.c{cursor:pointer}
 th.dn.c:hover{color:var(--text)}
 th.dn.p{color:var(--text);font-weight:700}
@@ -1221,42 +1386,42 @@ th.dn.note .dnum{text-decoration:underline;text-decoration-color:var(--amber);te
 th.dn.now .dnum{background:var(--text);color:var(--card);font-weight:700;padding:1px 3px}
 th.dn.now.p .dnum::after{background:var(--card)}
 .grid-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
-.legend{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--subtle)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--muted)}
 .legend span{display:inline-flex;align-items:center;gap:5px}
 .legend .tile{width:13px;height:13px;border-radius:3px}
 .legend .tile.x svg{width:9px;height:9px}
 
-.section-label{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--subtle);margin:0 0 10px}
+.section-label{font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
 .fix-card{padding:16px 22px;margin-bottom:14px}
 .fix-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
 .fix-item{display:flex;align-items:baseline;gap:10px;font-size:14px;line-height:1.5}
-.fix-dot{width:7px;height:7px;border-radius:50%;flex:none;transform:translateY(-1px);background:var(--subtle)}
+.fix-dot{width:7px;height:7px;border-radius:50%;flex:none;transform:translateY(-1px);background:var(--muted)}
 .fix-item.down .fix-dot{background:var(--down)}
 .fix-item.down{color:var(--text)}
 .fix-item.up .fix-dot{background:var(--done)}
 .fix-item.muted{color:var(--muted)}
 .folds{display:flex;flex-direction:column;gap:10px}
 details.fold{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-details.fold summary{list-style:none;font-size:14.5px;font-weight:600;padding:12px 18px;cursor:pointer;display:flex;align-items:center;gap:10px;user-select:none}
+details.fold summary{list-style:none;font-size:15px;font-weight:600;padding:12px 18px;cursor:pointer;display:flex;align-items:center;gap:10px;user-select:none}
 details.fold summary::-webkit-details-marker{display:none}
-details.fold summary::before{content:"";width:6px;height:6px;border-right:1.8px solid var(--subtle);border-bottom:1.8px solid var(--subtle);transform:rotate(-45deg);transition:transform .14s;flex:none;margin-right:2px}
+details.fold summary::before{content:"";width:6px;height:6px;border-right:1.8px solid var(--muted);border-bottom:1.8px solid var(--muted);transform:rotate(-45deg);transition:transform .14s;flex:none;margin-right:2px}
 details.fold[open] summary::before{transform:rotate(45deg)}
-details.fold summary small{font-weight:400;color:var(--subtle);margin-left:2px;font-size:13px}
+details.fold summary small{font-weight:400;color:var(--muted);margin-left:2px;font-size:13px}
 details.fold>div{padding:4px 18px 16px;border-top:1px solid var(--line);overflow-x:auto}
 
-table.data{border-collapse:collapse;font-size:13.5px;width:100%;max-width:780px}
+table.data{border-collapse:collapse;font-size:14px;width:100%;max-width:820px}
 table.data td,table.data th{padding:8px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
-table.data th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--subtle);font-weight:600}
+table.data th{font-size:13px;color:var(--muted);font-weight:600}
 table.data td:first-child,table.data th:first-child{text-align:left;padding-left:0}
 table.data tr:last-child td{border-bottom:none}
 .up{color:var(--done)}.down{color:var(--down)}.muted{color:var(--muted)}.small{font-size:13px}
 
-.bars{display:flex;align-items:flex-end;gap:8px;height:110px;border-bottom:1px solid var(--line);max-width:680px;padding-top:18px}
+.bars{display:flex;align-items:flex-end;gap:8px;height:114px;border-bottom:1px solid var(--line);max-width:720px;padding-top:20px}
 .bar-col{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
-.bar-val{font-size:10.5px;color:var(--subtle)}
+.bar-val{font-size:12px;color:var(--muted)}
 .bar-fill{width:100%;background:var(--done);border-radius:3px 3px 0 0;min-height:2px}
 .bar-col.cur .bar-fill{background:color-mix(in srgb,var(--done) 60%,var(--track));border:1px solid var(--done);border-bottom:none}
-.names{display:flex;gap:8px;font-size:11px;color:var(--subtle);max-width:680px;margin-top:6px}
+.names{display:flex;gap:8px;font-size:12px;color:var(--muted);max-width:720px;margin-top:6px}
 .names span{flex:1;text-align:center;white-space:nowrap}
 
 .year-card{padding:18px 22px}
@@ -1265,47 +1430,49 @@ table.data tr:last-child td{border-bottom:none}
 .yrow.head{border-bottom:1px solid var(--rule);padding:0 0 8px}
 .ynm{width:200px;flex:none;min-width:0}
 .ycells{display:flex;gap:6px;flex:none}
-.yc{width:56px;height:30px;flex:none;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;background:var(--empty);border:1px solid var(--empty-edge);cursor:pointer}
-.yc.none{background:transparent;border-color:transparent;cursor:default;color:var(--subtle)}
+.yc{width:56px;height:30px;flex:none;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;background:var(--empty);border:1px solid var(--empty-edge);cursor:pointer}
+.yc.none{background:transparent;border-color:transparent;cursor:default;color:var(--muted)}
 .l1{background:color-mix(in srgb,var(--done) 22%,var(--empty));border-color:transparent}
 .l2{background:color-mix(in srgb,var(--done) 48%,var(--empty));border-color:transparent}
 .l3{background:color-mix(in srgb,var(--done) 75%,var(--empty));border-color:transparent;color:#fff}
 .l4{background:var(--done);border-color:var(--done);color:#fff;font-weight:600}
-.ysec{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--subtle);margin:18px 0 4px}
+.ysec{font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:18px 0 4px}
 .notes-card{padding:16px 20px;margin-top:16px}
-.note-row{padding:5px 0;font-size:13.5px;border-bottom:1px solid var(--line)}
+.note-row{padding:5px 0;font-size:14px;border-bottom:1px solid var(--line)}
 .note-row:last-child{border-bottom:none}
 
-.notice{background:var(--down-soft);border:1px solid color-mix(in srgb,var(--down) 35%,transparent);color:var(--down);border-radius:10px;padding:12px 16px;margin-bottom:14px;font-size:13.5px}
+.notice{background:var(--down-soft);border:1px solid color-mix(in srgb,var(--down) 35%,transparent);color:var(--down);border-radius:10px;padding:12px 16px;margin-bottom:14px;font-size:14px}
 .notice.warn{background:var(--amber-soft);border-color:color-mix(in srgb,var(--amber) 35%,transparent);color:var(--amber)}
 dialog{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:12px;box-shadow:var(--pop-shadow);padding:22px 24px;width:min(460px,92vw)}
 dialog::backdrop{background:rgba(0,0,0,.38)}
 dialog h3{margin:0 0 14px;font-size:17px;letter-spacing:-.01em}
 .fld{margin:12px 0}
-.fld label{display:block;font-size:12.5px;font-weight:500;color:var(--muted);margin-bottom:4px}
+.fld label{display:block;font-size:13px;font-weight:500;color:var(--muted);margin-bottom:4px}
 .fld input[type=text],.fld textarea,.fld select{width:100%}
 .days{display:flex;flex-wrap:wrap;gap:6px 12px;margin:4px 0 8px 22px}
-.days label{display:inline-flex;align-items:center;gap:4px;font-size:13.5px;color:var(--text);margin:0}
+.days label{display:inline-flex;align-items:center;gap:4px;font-size:14px;color:var(--text);margin:0}
 .err{color:var(--down);font-size:13px;min-height:1.2em;margin-top:4px}
 .btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
 .btns .grow{flex:1}
-footer{margin-top:26px;font-size:12.5px;color:var(--subtle);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer{margin-top:26px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
-.pop{position:absolute;z-index:30;width:336px;background:var(--card);color:var(--text);border:1px solid var(--rule);border-radius:10px;box-shadow:var(--pop-shadow);padding:15px}
+.pop{position:absolute;z-index:30;width:348px;background:var(--card);color:var(--text);border:1px solid var(--rule);border-radius:10px;box-shadow:var(--pop-shadow);padding:15px}
 .pop .t{font-weight:600;font-size:14px;margin-bottom:12px}
 .pop .caret{position:absolute;top:-7px;width:12px;height:12px;background:var(--card);border:solid var(--rule);border-width:1px 0 0 1px;transform:rotate(45deg)}
 .pop.up .caret{top:auto;bottom:-7px;transform:rotate(225deg)}
 .pop .states{display:flex;gap:7px;margin-bottom:12px}
 .pop .states button{flex:1;height:34px;white-space:nowrap;font-size:13px;padding:0 8px}
 .pop .states button.on{border:2px solid var(--done);background:var(--done-soft);color:var(--done);font-weight:600}
-.pop input{width:100%;height:35px}
-.pop .k{font-size:12px;color:var(--subtle);margin-top:9px;line-height:1.4}
+.pop input{width:100%;height:36px}
+.pop .pop-err{font-size:13px;color:var(--down);margin-top:7px;line-height:1.4}
+.pop .pop-err:empty{display:none}
+.pop .k{font-size:13px;color:var(--muted);margin-top:9px;line-height:1.4}
 
-.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:12px;background:var(--text);color:var(--card);padding:9px 14px;border-radius:9px;box-shadow:var(--pop-shadow);font-size:13.5px}
-.toast button{background:rgba(255,255,255,.16);border:none;color:var(--card);font-weight:600;padding:3px 10px;border-radius:5px;font-size:12.5px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:12px;background:var(--text);color:var(--card);padding:9px 14px;border-radius:9px;box-shadow:var(--pop-shadow);font-size:14px}
+.toast button{background:rgba(255,255,255,.16);border:none;color:var(--card);font-weight:600;padding:3px 10px;border-radius:5px;font-size:13px}
 [data-theme="dark"] .toast button{background:rgba(0,0,0,.18)}
 .toast button:hover{opacity:.85}
-.toast .hint{opacity:.65;font-size:11.5px}
+.toast .hint{opacity:.75;font-size:12px}
 </style>
 </head>
 <body>
@@ -1516,7 +1683,10 @@ function setCell(doc, id, d, ch) {
   const k = mkey(d); let mo = doc.months.get(k);
   if (!mo) { mo = newMonth(k); doc.months.set(k, mo); }
   let r = mo.rows.get(id); if (!r) { r = []; mo.rows.set(id, r); }
-  const i = d.getDate() - 1; while (r.length < i) r.push("_"); r[i] = ch;
+  const i = d.getDate() - 1;
+  const prev = r[i];
+  while (r.length < i) r.push("_"); r[i] = ch;
+  if ((prev === undefined || prev === "_") !== (ch === "_")) pastRev++;
 }
 function defaultCh(h, d) { return h.sched.kind === "count" || h.sched.days.includes(dow(d)) ? "." : "_"; }
 function liveSections(doc) { return orderedSections(doc).filter(s => s.name !== "Retired"); }
@@ -1589,7 +1759,7 @@ function dueSeq(doc, id, td) {
 function periodStart(d, per) { return per === "week" ? addDays(d, -dow(d)) : new Date(d.getFullYear(), d.getMonth(), 1, 12); }
 function periodEnd(ps, per) { return per === "week" ? addDays(ps, 6) : new Date(ps.getFullYear(), ps.getMonth() + 1, 0, 12); }
 
-// A count habit's week or month: done, and its target scaled down for days it didn't exist or was skipped,
+// A count habit's week or month: done, and its target scaled down only for days it didn't exist,
 // capped at available days so short months never exceed the days in the month.
 function periodInfo(doc, h, ps, td) {
   const pe = periodEnd(ps, h.sched.per); let done = 0, avail = 0, len = 0;
@@ -1599,7 +1769,7 @@ function periodInfo(doc, h, ps, td) {
     if (end && d > end) continue;
     if (d > td) { if (live) avail++; continue; }
     const c = getCell(doc, h.id, d);
-    if (c === "x") { done++; avail++; } else if (c === ".") avail++;
+    if (c === "x") { done++; avail++; } else if (c === "." || c === "-") avail++;
   }
   const target = avail ? Math.min(avail, h.sched.n, Math.ceil(h.sched.n * avail / len)) : 0;
   return { done, target, met: target > 0 && done >= target, current: ps <= td && td <= pe, pe };
@@ -1617,7 +1787,7 @@ function habitStats(doc, h, td) {
     const ps = periodList(doc, h, td);
     const seq = ps.filter(p => !(p.current && !p.met) && p.target > 0).map(p => p.met);
     const now = ps.length ? ps[ps.length - 1] : { done: 0, target: h.sched.n };
-    return { total, now, ...runsOf(seq) };
+    return { total, now, ...runsOf(seq), atRisk: false };
   }
   const r = runsOf(dueSeq(doc, h.id, td));
   const todayCh = getCell(doc, h.id, td);
@@ -1625,6 +1795,7 @@ function habitStats(doc, h, td) {
 }
 
 // Due and done for habits HS over FROM..TO.
+// Skips ("-") protect streaks in dueSeq(), but still count as due here so scores always match your commitment.
 // For count habits, done is capped against the share of p.target overlapping FROM..TO (using TO, not TD),
 // so full-period spans keep all ticks up to p.target while partial windows (such as a rolling 30-day span)
 // prorate the cut edge.
@@ -1659,6 +1830,7 @@ function span(doc, hs, from, to, td, whole = false, cut = td) {
       }
       const c = getCell(doc, h.id, d);
       if (c === "x") { due++; if (d <= cut) done++; }
+      else if (c === "-") due++;
       else if (c === "." && (whole || !sameDay(d, td))) due++;
     }
   }
@@ -1666,35 +1838,23 @@ function span(doc, hs, from, to, td, whole = false, cut = td) {
 }
 
 function todayState(doc, td) {
-  const due = [], done = [], atRisk = [];
+  const due = [], done = [], skipped = [], atRisk = [];
   for (const id of activeIds(doc)) {
     const h = doc.habits.get(id), c = getCell(doc, id, td);
     let isDue;
-    if (h.sched.kind === "count") isDue = c === "x" || (c !== "-" && !periodInfo(doc, h, periodStart(td, h.sched.per), td).met);
-    else isDue = c === "x" || c === ".";
+    if (h.sched.kind === "count") isDue = c === "x" || !periodInfo(doc, h, periodStart(td, h.sched.per), td).met;
+    else isDue = c === "x" || c === "." || c === "-";
     if (isDue) {
       due.push(id);
       if (c === "x") done.push(id);
+      else if (h.sched.kind === "days" && c === "-") skipped.push(id);
       else if (h.sched.kind === "days") {
         const st = habitStats(doc, h, td);
         if (st.atRisk) atRisk.push({ id, h, streak: st.cur });
       }
     }
   }
-  return { due, done, left: due.filter(id => !done.includes(id)), atRisk };
-}
-
-// A perfect day: every scheduled set-day habit due that day was done (no misses and no skips).
-function isPerfect(doc, d) {
-  const mo = doc.months.get(mkey(d)); if (!mo) return false;
-  let any = false;
-  for (const [id, r] of mo.rows) {
-    const h = doc.habits.get(id); if (h && h.sched.kind === "count") continue;
-    const c = r[d.getDate() - 1];
-    if (c === "." || c === "-") return false;
-    if (c === "x") any = true;
-  }
-  return any;
+  return { due, done, skipped, left: due.filter(id => !done.includes(id) && !skipped.includes(id)), atRisk };
 }
 
 let pastRev = 0;
@@ -1706,27 +1866,48 @@ function memo(d, key, f) {
   return m.get(key);
 }
 
+// A perfect day: decided from schedules, not whichever cells exist. Every active set-day habit that had
+// started on or before D, wasn't retired, and was scheduled for that weekday must be ticked ("x").
+function isPerfect(doc, d) {
+  let any = false;
+  const wd = dow(d);
+  const ret = retiredSec(doc);
+  const retIds = ret ? new Set(ret.ids) : new Set();
+  for (const h of doc.habits.values()) {
+    if (h.sched.kind !== "days") continue;
+    const st = memo(doc, "first:" + h.id, () => firstDate(doc, h.id));
+    if (!st || d < st) continue;
+    if (h.ended && d > pdate(h.ended)) continue;
+    if (!h.ended && retIds.has(h.id) && getCell(doc, h.id, d) === undefined) continue;
+    if (!h.sched.days.includes(wd)) continue;
+    any = true;
+    if (getCell(doc, h.id, d) !== "x") return false;
+  }
+  return any;
+}
+
 // The week's score: due for the whole week, done so far; last week up to the same weekday;
-// best finished week by raw count and by completion share (used when retiring habits makes the raw peak unreachable).
+// best finished full week ranked by completion share (tie-broken by ticks done), skipping a partial first week.
 function weekScore(doc, td) {
   const hs = [...doc.habits.values()], mon = addDays(td, -dow(td));
   const now = span(doc, hs, mon, addDays(mon, 6), td, true);
   const first = firstDay(doc), lm = addDays(mon, -7);
   const last = first && first <= addDays(lm, 6) ? span(doc, hs, lm, addDays(lm, 6), td, false, addDays(lm, dow(td))).done : null;
-  const rec = memo(doc, "week" + ymd(mon), () => {
-    let bestRaw = null, bestShare = null;
-    if (first) for (let ps = addDays(first, -dow(first)); ps < mon; ps = addDays(ps, 7)) {
-      const s = span(doc, hs, ps, addDays(ps, 6), td);
-      if (!bestRaw || s.done > bestRaw.done) bestRaw = { ps, done: s.done, due: s.due };
-      if (s.due >= 7) {
+  const best = memo(doc, "week" + ymd(mon), () => {
+    let b = null;
+    if (first) {
+      const firstFull = dow(first) === 0 ? first : addDays(first, 7 - dow(first));
+      for (let ps = firstFull; ps < mon; ps = addDays(ps, 7)) {
+        const s = span(doc, hs, ps, addDays(ps, 6), td);
+        if (!s.due) continue;
         const sh = s.done / s.due;
-        if (!bestShare || sh > bestShare.share || (sh === bestShare.share && s.done > bestShare.done))
-          bestShare = { ps, done: s.done, due: s.due, share: sh };
+        if (!b || sh > b.share || (sh === b.share && s.done > b.done))
+          b = { ps, done: s.done, due: s.due, share: sh };
       }
     }
-    return { bestRaw, bestShare };
+    return b;
   });
-  return { now, last, best: rec.bestRaw, bestShare: rec.bestShare, mon };
+  return { now, last, best, mon };
 }
 
 const MILESTONES = [10, 25, 50, 66, 100, 250, 500, 1000, 2500, 5000, 10000];
@@ -1862,7 +2043,7 @@ async function load() {
     adopt(v.j.text, v.j.etag);
     const ver = await api("GET", "/api/version");
     setStatus(ver.j.version && ver.j.version !== VERSION ? `Newer v${ver.j.version} running. Reload.` : "Saved");
-  } catch (e) { showMessage("Can't reach the helper. Start it with python3 habit-tracker.py, then reload."); }
+  } catch (e) { showMessage("Can't reach the helper. Start it with __PY_CMD__ habit-tracker.py, then reload."); }
 }
 let saving = Promise.resolve();
 function queueSave(redo, isUndo = false) { dirty = true; saving = saving.then(() => persist(redo, isUndo)); }
@@ -2019,27 +2200,76 @@ function closePop(save) {
 function dayPop(anchor, d, h, pre) {
   closePop(true);
   const id = h ? h.id : null, nt = noteFor(doc.months.get(mkey(d)), d.getDate(), id), was = nt ? nt.text : "";
-  const input = el("input", { type: "text", value: was, placeholder: "Note (optional)", "aria-label": "Note" });
+  const off = h ? defaultCh(h, d) : null;
+  const canSkip = Boolean(h && h.sched.kind === "days" && off !== "_");
+  const curC = h ? getCell(doc, id, d) : undefined;
+  let pendingSkip = false;
+  const input = el("input", { type: "text", value: was,
+    placeholder: curC === "-" ? "Reason for skipping (required)" : "Note (optional)", "aria-label": "Note" });
+  const errEl = el("div", { class: "pop-err" });
   const apply = want => {
     const text = clean(input.value), c = h ? getCell(doc, id, d) : undefined;
+    if (want === null && pendingSkip) {
+      if (!text) return;
+      want = "-";
+    }
+    if (want === "-" && !text) return;
+    if (want === null && h && c === "-" && !text) return;
     if ((want === null || want === c) && text === was) return;
     const lbl = want !== null && h ? `Set ${h.name} (${short(d)}) to ${WORD[want]}` : `Updated note · ${short(d)}`;
     edit(dd => { if (want !== null) setDay(dd, h, d, want); if (text !== was) setNote(dd, d, id, text); }, lbl);
   };
   let states = null;
+  const stateBtns = [];
   if (h) {
-    const c = getCell(doc, id, d), off = defaultCh(h, d);
     const opts = [["Done", "x"], [off === "_" ? "Rest day" : "Not done", off]];
-    if (off !== "_") opts.push(["Skip", "-"]);
-    states = el("div", { class: "states" }, ...opts.map(([label, ch]) => el("button", { type: "button", class: c === ch ? "on" : null,
-      text: label, onclick: () => { closePop(false); apply(ch); } })));
+    if (canSkip) opts.push(["Skip", "-"]);
+    states = el("div", { class: "states" }, ...opts.map(([label, ch]) => {
+      const b = el("button", { type: "button", class: curC === ch ? "on" : null, text: label, onclick: () => {
+        if (ch === "-") {
+          if (!clean(input.value)) {
+            pendingSkip = true;
+            stateBtns.forEach(([btn, k]) => btn.classList.toggle("on", k === "-"));
+            input.placeholder = "Reason for skipping (required)";
+            errEl.textContent = "Add a reason to skip (e.g. flu, travel), then press Enter.";
+            input.focus();
+            return;
+          }
+          closePop(false); apply("-"); return;
+        }
+        pendingSkip = false;
+        closePop(false); apply(ch);
+      } });
+      stateBtns.push([b, ch]);
+      return b;
+    }));
   }
+  const preMsg = canSkip
+    ? "Before this habit began. Choosing Done, Not done, or Skip makes this its first day."
+    : off === "_"
+      ? "Before this habit began. Choosing Done makes this its first day."
+      : "Before this habit began. Choosing Done or Not done makes this its first day.";
   const caret = el("i", { class: "caret" });
   const box = el("div", { class: "pop", role: "dialog", "aria-label": h ? h.name : "Note for the day" }, caret,
-    el("div", { class: "t", text: `${h ? h.name : "Whole day"} · ${dayLabel(d)}` }), states, input,
-    pre ? el("div", { class: "k", text: "Before this habit began. Choosing Done, Not done, or Skip makes this its first day." }) : null,
-    el("div", { class: "k", text: "Enter saves note · Esc closes without saving" }));
-  input.addEventListener("keydown", e => { if (e.key === "Enter") { closePop(false); apply(null); } });
+    el("div", { class: "t", text: `${h ? h.name : "Whole day"} · ${dayLabel(d)}` }), states, input, errEl,
+    pre ? el("div", { class: "k", text: preMsg }) : null,
+    el("div", { class: "k", text: canSkip
+      ? "Skip protects your streak, counts as due, and needs a note · Enter saves · Esc closes"
+      : "Enter saves note · Esc closes without saving" }));
+  input.addEventListener("input", () => { if (errEl.textContent && clean(input.value)) errEl.textContent = ""; });
+  input.addEventListener("keydown", e => {
+    if (e.key !== "Enter") return;
+    const text = clean(input.value);
+    if (pendingSkip) {
+      if (!text) { errEl.textContent = "Add a reason to skip, or press Esc to cancel."; return; }
+      closePop(false); apply("-"); return;
+    }
+    if (h && curC === "-" && !text) {
+      errEl.textContent = "Skipped days need a reason. Change the status or enter a reason.";
+      return;
+    }
+    closePop(false); apply(null);
+  });
   box.addEventListener("keydown", e => { if (e.key === "Escape") closePop(false); });
   const p = { box, apply,
     outside: e => { if (!box.contains(e.target)) { e.stopPropagation(); e.preventDefault(); closePop(true); } },
@@ -2099,53 +2329,61 @@ function scoreBlock(td) {
   const pos = x => Math.max(0, Math.min(100, 100 * x / due));
   const track = el("div", { class: "track" }, el("div", { class: "fill", style: `width:${pos(done).toFixed(1)}%` }));
   const last = w.last === null ? null : Math.round(w.last);
-  const rawBest = w.best ? Math.round(w.best.done) : null;
-  const bestReachable = rawBest !== null && rawBest <= due;
 
   if (last !== null) {
     const lp = pos(last);
     track.append(el("div", { class: "mark last" + anchorClass(lp), style: `left:${lp.toFixed(1)}%`,
       title: `Last week, Monday to ${WEEKDAY[dow(td)]}: ${last} done` },
-      el("span", { text: `last ${WD[dow(td)]}: ${last}` })));
+      el("span", { class: "tip", text: `Last week by ${WD[dow(td)]}: ${last}` })));
   }
   const deltas = [];
   if (last !== null) {
     const g = done - last;
     deltas.push(el("span", { class: "badge" + (g > 0 ? " up" : g < 0 ? " down" : ""),
-      text: g ? `${g > 0 ? "▲" : "▼"} ${Math.abs(g)} vs last ${WD[dow(td)]}` : `Level with last ${WD[dow(td)]}` }));
+      text: g > 0 ? `▲ ${g} ahead of last week by ${WD[dow(td)]}`
+          : g < 0 ? `▼ ${Math.abs(g)} behind last week by ${WD[dow(td)]}`
+          : `Same as last week by ${WD[dow(td)]}` }));
   }
-  if (bestReachable) {
-    const bp = pos(rawBest);
+  if (w.best) {
+    const bp = Math.max(0, Math.min(100, w.best.share * 100));
+    const bPct = Math.round(w.best.share * 100);
     track.append(el("div", { class: "mark best" + anchorClass(bp), style: `left:${bp.toFixed(1)}%`,
-      title: `Your best week, ${short(w.best.ps)}: ${rawBest} done` },
-      el("span", { text: `best week: ${rawBest}` })));
-    const need = rawBest - done + 1;
-    deltas.push(el("span", { class: "badge" + (done > rawBest ? " up" : ""),
-      text: done > rawBest ? "Best week yet" : done === rawBest ? "Tied best · 1 to beat" : `${need} to beat best (${rawBest})` }));
-  } else if (w.bestShare) {
-    const targetByShare = Math.min(due, Math.ceil(w.bestShare.share * due));
-    const bp = pos(targetByShare);
-    const bPct = Math.round(w.bestShare.share * 100);
-    track.append(el("div", { class: "mark best" + anchorClass(bp), style: `left:${bp.toFixed(1)}%`,
-      title: `Best week by share, ${short(w.bestShare.ps)}: ${bPct}% (${Math.round(w.bestShare.done)} of ${Math.round(w.bestShare.due)})` },
-      el("span", { text: `best share: ${bPct}%` })));
-    const beatNeed = Math.floor(w.bestShare.share * due) + 1 - done;
-    deltas.push(el("span", { class: "badge" + (beatNeed <= 0 ? " up" : ""),
-      text: beatNeed <= 0 ? `Beating best share (${bPct}%)` : beatNeed <= due - done ? `${beatNeed} to beat ${bPct}% best share` : `Best share: ${bPct}%` }));
+      title: `Best full week (week of ${short(w.best.ps)}): ${bPct}% (${Math.round(w.best.done)} of ${Math.round(w.best.due)} done)` },
+      el("span", { class: "tip", text: `Best week: ${bPct}%` })));
+    const curShare = done / due;
+    const beatNeed = Math.floor(w.best.share * due) + 1 - done;
+    let bestTxt, bestUp = false;
+    if (curShare > w.best.share) { bestTxt = `Beating your best week (${bPct}%)`; bestUp = true; }
+    else if (w.best.share >= 1) {
+      if (done >= due) { bestTxt = "Matched your best week (100%)"; bestUp = true; }
+      else bestTxt = `${due - done} more to match your best week (100%)`;
+    } else if (curShare === w.best.share) {
+      bestTxt = `Tied your best week (${bPct}%) · 1 more to beat`;
+    } else {
+      bestTxt = `${beatNeed} more to beat your best week (${bPct}%)`;
+    }
+    deltas.push(el("span", { class: "badge" + (bestUp ? " up" : ""), text: bestTxt }));
   }
 
   const st = todayState(doc, td);
   const riskSet = new Set(st.atRisk.map(x => x.id));
+  const skipSet = new Set(st.skipped);
   const dots = el("span", { class: "today-dots", "aria-hidden": "true" },
-    ...st.due.map(id => el("i", { class: st.done.includes(id) ? "on" : riskSet.has(id) ? "risk" : "" })));
+    ...st.due.map(id => el("i", { class: st.done.includes(id) ? "on" : skipSet.has(id) ? "skip" : riskSet.has(id) ? "risk" : "" })));
   const actions = [];
   let cueNode;
   if (!st.due.length) {
     cueNode = el("span", { class: "next-cue", text: "Nothing scheduled today." });
   } else if (!st.left.length) {
-    cueNode = el("span", { class: "next-cue" },
-      el("b", { text: `All ${st.due.length} done today.` }),
-      isPerfect(doc, td) ? el("span", { class: "badge up", style: "margin-left:8px", text: "Perfect day" }) : null);
+    if (st.skipped.length) {
+      cueNode = el("span", { class: "next-cue" },
+        el("b", { text: `${st.done.length} of ${st.due.length} done today.` }),
+        el("span", { class: "muted", text: ` · ${st.skipped.length} skipped` }));
+    } else {
+      cueNode = el("span", { class: "next-cue" },
+        el("b", { text: `All ${st.due.length} done today.` }),
+        isPerfect(doc, td) ? el("span", { class: "badge up", style: "margin-left:8px", text: "Perfect day" }) : null);
+    }
   } else {
     const nextId = st.left[0], nextH = doc.habits.get(nextId);
     const cue = nextH.desc.join(" ");
@@ -2220,7 +2458,7 @@ function gameTds(h, td, mon, s) {
     totalCell = el("td", { class: "num", title: tip }, el("span", { class: "num-pill hit", text: `${hit} ✓` }));
   } else {
     totalCell = el("td", { class: "num", title: tip },
-      String(s.total), next ? el("span", { class: "muted", text: ` / ${next}` }) : null);
+      el("span", { class: "tip" }, String(s.total), next ? el("span", { class: "muted", text: ` / ${next}` }) : null));
   }
   return [streakCell, el("td", { class: "num muted", text: `${s.best}${unit}` }), totalCell];
 }
@@ -2232,15 +2470,15 @@ function monthTds(h, days, td) {
 function viewDays(td) {
   const days = gridDays(td), home = sel === "last5", mon = addDays(td, -dow(td));
   const k = home ? null : sel.slice(2), mo = k ? doc.months.get(k) : null;
-  const heads = home ? [["Streak", 60], ["Best", 52], ["Total", 86]] : [["Done", 78], ["Share", 58]];
+  const heads = home ? [["Streak", 60], ["Best", 50], ["Total / Goal", 96]] : [["Done", 78], ["Share", 62]];
   const n = 1 + days.length + heads.length;
   const isWk = (d, i) => i > 0 && dow(d) === 0;
   const dc = (d, i) => [isWk(d, i) ? "wk" : "", sameDay(d, td) ? "now" : ""].filter(Boolean).join(" ");
   const wkCount = days.filter((d, i) => isWk(d, i)).length;
-  const tableW = 198 + 24 * days.length + 8 * wkCount + heads.reduce((a, [, w]) => a + w, 0);
+  const tableW = 186 + 24 * days.length + 8 * wkCount + heads.reduce((a, [, w]) => a + w, 0);
 
   const table = el("table", { class: "grid", style: `width:${tableW}px` },
-    el("colgroup", {}, el("col", { style: "width:198px" }),
+    el("colgroup", {}, el("col", { style: "width:186px" }),
       ...days.map((d, i) => el("col", { class: isWk(d, i) ? "d wk" : "d" })),
       ...heads.map(([, w]) => el("col", { style: `width:${w}px` }))));
   const thead = el("thead"), tbody = el("tbody");
@@ -2255,12 +2493,12 @@ function viewDays(td) {
       title: `${dayLabel(d)}${p ? " · perfect day" : ""}${dn ? " · " + dn.text : ""}${d <= td ? " · click to note the day" : ""}`,
       onclick: canNote ? ev => dayPop(ev.currentTarget, d, null) : null },
       el("span", { class: "dnum", text: String(d.getDate()) }));
-  }), ...heads.map(([t]) => el("th", { class: "num", text: t, title: {
+  }), ...heads.map(([t]) => el("th", { class: "num", title: {
     Streak: "Consecutive days done (or weeks/months met). One miss doesn't break it; two in a row do.",
     Best: "Your longest streak.",
-    Total: "All-time ticks and your next milestone: 10, 25, 50, 66, 100, 250, 500, 1000 and up.",
+    "Total / Goal": "All-time ticks and your next milestone: 10, 25, 50, 66, 100, 250, 500, 1000 and up.",
     Done: "Done of what was due this month.",
-    Share: "The share of what was due that you did." }[t] }))));
+    Share: "The share of what was due that you did." }[t] }, el("span", { class: "tip", text: t })))));
 
   const st = todayState(doc, td);
   let shown = 0;
@@ -2270,11 +2508,11 @@ function viewDays(td) {
     if (!ids.length && !(home && s.name)) continue;
     if (s.name) {
       const due = ids.filter(id => st.due.includes(id));
+      const meta = [home && due.length ? `${due.filter(id => st.done.includes(id)).length}/${due.length} today` : "", s.desc.join(" ")].filter(Boolean).join(" · ");
       tbody.append(el("tr", { class: "sec" }, el("td", { colspan: String(n) }, el("div", { class: "sec-bar" },
         home ? el("button", { type: "button", class: "sec-title", text: s.name, title: "Edit section", onclick: () => sectionDialog(s) })
              : el("span", { class: "sec-title", style: "cursor:default", text: s.name }),
-        el("span", { class: "sec-meta", text: [home && due.length ? `${due.filter(id => st.done.includes(id)).length}/${due.length} today` : "", s.desc.join(" ")].filter(Boolean).join(" · ") }),
-        el("span", { style: "flex:1" }),
+        meta ? el("span", { class: "sec-meta", text: meta }) : null,
         home && !readOnly ? el("button", { type: "button", class: "link", text: "+ Habit", onclick: () => habitDialog(null, s) }) : null))));
     }
     for (const id of ids) {
@@ -2384,8 +2622,17 @@ function insights(td) {
       if (first && first <= periodEnd(lm, "month")) row(MONTHS[lm.getMonth()], String(lm.getFullYear()), lm, periodEnd(lm, "month"));
       const bm = memo(doc, "month" + ymd(ms), () => {
         let b = null;
-        if (first) for (let m = new Date(first.getFullYear(), first.getMonth(), 1, 12); m < ms; m = new Date(m.getFullYear(), m.getMonth() + 1, 1, 12)) {
-          const d = span(doc, hs, m, periodEnd(m, "month"), td).done; if (!b || d > b.d) b = { m, d };
+        if (first) {
+          const startMo = first.getDate() === 1
+            ? new Date(first.getFullYear(), first.getMonth(), 1, 12)
+            : new Date(first.getFullYear(), first.getMonth() + 1, 1, 12);
+          for (let m = startMo; m < ms; m = new Date(m.getFullYear(), m.getMonth() + 1, 1, 12)) {
+            const s = span(doc, hs, m, periodEnd(m, "month"), td);
+            if (!s.due) continue;
+            const sh = s.done / s.due;
+            if (!b || sh > b.share || (sh === b.share && s.done > b.done))
+              b = { m, done: s.done, due: s.due, share: sh };
+          }
         }
         return b;
       });
@@ -2393,16 +2640,17 @@ function insights(td) {
       const yr = td.getFullYear();
       row("This year", "so far", new Date(yr, 0, 1, 12), new Date(yr, 11, 31, 12));
       if (first && first.getFullYear() < yr) row("Last year", String(yr - 1), new Date(yr - 1, 0, 1, 12), new Date(yr - 1, 11, 31, 12));
-      const out2 = [el("table", { class: "data" }, el("tr", {}, el("th"), el("th", { text: "Done" }), el("th", { text: "Share" }), el("th", { text: "Perfect days" })), ...rows)];
+      const out2 = [el("table", { class: "data" }, el("tr", {}, el("th"), el("th", { text: "Done" }), el("th", { text: "Share" }), el("th", { text: "Perfect days (all set-day habits)" })), ...rows)];
       if (first && first <= periodEnd(lm, "month")) {
         // Both months pass full-month [from, to] with matching day-of-month cutoff so count habits compare fairly.
         const now = Math.round(span(doc, hs, ms, periodEnd(ms, "month"), td, false, td).done);
         const thenCut = new Date(lm.getFullYear(), lm.getMonth(), Math.min(td.getDate(), dim(lm.getFullYear(), lm.getMonth() + 1)), 12);
         const then = Math.round(span(doc, hs, lm, periodEnd(lm, "month"), td, false, thenCut).done);
         const g = now - then;
-        out2.push(el("p", { style: "margin:12px 0 0;font-size:13.5px", class: g > 0 ? "up" : g < 0 ? "down" : "muted",
-          text: g ? `${g > 0 ? "▲" : "▼"} ${Math.abs(g)} ${g > 0 ? "ahead of" : "behind"} ${MONTHS[lm.getMonth()]} at this point.`
-                  : `Level with ${MONTHS[lm.getMonth()]} at this point.` }));
+        out2.push(el("p", { style: "margin:12px 0 0;font-size:14px", class: g > 0 ? "up" : g < 0 ? "down" : "muted",
+          text: g > 0 ? `▲ ${g} ahead of ${MONTHS[lm.getMonth()]} at this point.`
+              : g < 0 ? `▼ ${Math.abs(g)} behind ${MONTHS[lm.getMonth()]} at this point.`
+              : `Same as ${MONTHS[lm.getMonth()]} at this point.` }));
       }
       return out2;
     }),
@@ -2427,11 +2675,11 @@ function insights(td) {
           el("td", {}, String(s.total), next ? el("span", { class: "muted", text: ` / ${next}` }) : null));
       });
       return [el("table", { class: "data" }, el("tr", {}, el("th", { text: "Habit" }), el("th", { text: "Last 30d" }), el("th", { text: "Change" }),
-        el("th", { text: "Streak, best" }), el("th", { text: "Total" })), ...rows)];
+        el("th", { text: "Streak, best" }), el("th", { text: "Total / Goal" })), ...rows)];
     }),
     retiredSec(doc).ids.length ? fold("Retired habits", `${retiredSec(doc).ids.length}`, () => retiredSec(doc).ids.map(id => {
       const h = doc.habits.get(id);
-      return el("div", { style: "display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:13.5px" },
+      return el("div", { style: "display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px" },
         el("span", {}, el("b", { text: h.name }), el("span", { class: "muted", text: `${h.ended ? " · ended " + h.ended : ""} · ${totalDone(doc, id)} done` })),
         !readOnly ? el("button", { type: "button", class: "link", text: "Restore", onclick: () => habitDialog(h, null, true) }) : null);
     })) : null));

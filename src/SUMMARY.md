@@ -121,6 +121,8 @@
 
 - [Habit tracker: script](./habit-tracker-script.md)
 
+- [Fix brightness](./debian-brightness.md)
+
 # Outro
 
 - [Contribute](./contribute.md)
